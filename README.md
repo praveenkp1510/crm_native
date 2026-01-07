@@ -1,50 +1,48 @@
-# Welcome to your Expo app 👋
+CRM-MOBILE (Native Expo App)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Role:** On-the-go Access | **Tech:** React Native, Expo Router, Formik, Yup.
 
-## Get started
+## 1. Prerequisites (The Zero-Knowledge Path)
 
-1. Install dependencies
+* **Expo Go:** Download the app from the Play Store/App Store.
+* **LAN Connectivity:** Your computer and your phone **MUST** be on the same Wi-Fi.
 
-   ```bash
-   npm install
-   ```
+## 2. The "Bridge" Configuration (Critical Step)
 
-2. Start the app
+A common mistake is using `localhost` in the mobile app. To fix this:
 
-   ```bash
-   npx expo start
-   ```
+1. Open CMD on your computer, type `ipconfig`.
+2. Find your **IPv4 Address** (e.g., `192.168.1.15`).
+3. Open `src/constants/Config.js` and update:
+```javascript
+export const API_URL = "http://192.168.1.15:5100/api";
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 3. Installation & Execution
 
-## Learn more
+1. Run `npm install`.
+2. Run `npx expo start`.
+3. Scan the QR Code. If it fails, type `s` in the terminal to switch between LAN and Tunnel mode.
 
-To learn more about developing your project with Expo, look at the following resources:
+## 4. Detailed Component Logic
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+* **OTP Verification:** The `OTPScreen` uses `useRef` to manage six different `TextInput` components. The logic includes an `onKeyPress` listener that detects "Backspace" to move the cursor to the previous box—a high-end UX feature.
+* **Form Validation:** Using **Yup**, the "Submit" button stays disabled or triggers error messages until the password meets the complexity requirements (1 Uppercase, 1 Special Char, etc.).
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+# 🛠 MASTER TROUBLESHOOTING & KT SUMMARY
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Why is the project not working? (The Checklist)
+
+1. **Is the Database on?** Check pgAdmin.
+2. **Is the Backend on?** Check if the terminal says "Server running".
+3. **Is the IP Correct?** If you are at a cafe or office, your IP changes. You **must** update the `Config.js` in the mobile app every time you change Wi-Fi.
+4. **Are Ports open?** Sometimes Windows Firewall blocks Port 5100. Disable it or add an exception.
+
+### Final KT Tip for Developers:
+
+* **Backend Changes:** If you add a new field to the registration (e.g., "Gender"), you must update 3 places: The **Sequelize Model** (Backend), the **Formik InitialValues** (Mobile), and the **Table Headers** (Web).
+
+---
